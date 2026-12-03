@@ -182,7 +182,7 @@ opentelemetry-api==1.45.2
     # via
     #   fastapi
     #   google-api-core
-packaging==26.3
+packaging==26.4
     # via
     #   spacy
     #   thinc
