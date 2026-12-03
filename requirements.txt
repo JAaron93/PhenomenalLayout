@@ -95,7 +95,7 @@ google-cloud-core==2.8.0
     # via
     #   google-cloud-storage
     #   google-cloud-translate
-google-cloud-storage==3.17.1
+google-cloud-storage==3.17.2
     # via -r requirements.in
 google-cloud-translate==3.28.0
     # via -r requirements.in
