@@ -216,7 +216,7 @@ pyasn1-modules==0.4.2
     # via google-auth
 pycparser==3.12
     # via cffi
-pydantic==2.14.3
+pydantic==2.14.4
     # via
     #   -r requirements.in
     #   fastapi
@@ -224,7 +224,7 @@ pydantic==2.14.3
     #   thinc
     #   typer
     #   weasel
-pydantic-core==2.50.4
+pydantic-core==2.50.5
     # via
     #   -r requirements.in
     #   pydantic
@@ -298,8 +298,6 @@ types-toml==0.10.8.20260518
     # via modal
 typing-extensions==4.16.0
     # via
-    #   aiohttp
-    #   aiosignal
     #   anyio
     #   fastapi
     #   grpcio
@@ -307,7 +305,6 @@ typing-extensions==4.16.0
     #   opentelemetry-api
     #   pydantic
     #   pydantic-core
-    #   starlette
     #   synchronicity
     #   typing-inspection
 typing-inspection==0.4.5
