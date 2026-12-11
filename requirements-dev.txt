@@ -29,7 +29,7 @@ mypy-extensions==1.2.0
     # via
     #   black
     #   mypy
-packaging==26.3
+packaging==26.4
     # via
     #   -c requirements.txt
     #   black
