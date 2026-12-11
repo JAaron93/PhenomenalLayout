@@ -3,7 +3,7 @@
 
 # Web Framework & API
 fastapi>=0.165.0,<1.0
-uvicorn[standard]>=0.54.0,<1.0
+uvicorn[standard]>=0.56.0,<1.0
 python-dotenv>=1.2.4,<2.0
 # Required at route-registration time by FastAPI UploadFile/Form endpoints
 # (api/routes.py); formerly carried transitively by the removed Lingo MCP SDK.
