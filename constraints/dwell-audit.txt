@@ -16,3 +16,4 @@ markdown-it-py==4.3.0
 typing-inspection==0.4.5
 smart-open[http]==9.0.3
 typer==0.29.1
+packaging==26.4
