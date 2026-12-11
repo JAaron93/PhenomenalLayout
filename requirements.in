@@ -10,7 +10,7 @@ python-dotenv>=1.2.4,<2.0
 python-multipart>=0.0.33,<1.0
 
 # PDF Processing
-pypdf>=7.1.1,<8.0
+pypdf>=7.2.0,<8.0
 
 # Translation & NLP
 spacy>=3.8,<4.0
@@ -21,14 +21,14 @@ modal>=1.6.4,<2.0
 
 # Google Cloud Platform (BYOK batch translation pipeline)
 google-cloud-translate>=3.28.0,<4.0
-google-cloud-storage>=3.17.0,<4.0
+google-cloud-storage>=3.17.2,<4.0
 google-api-python-client>=2.202.0,<3.0
 
 # Authentication
 PyJWT[crypto]>=2.11,<3.0
 
 # HTTP Client
-httpx>=0.28,<1.0
+httpx>=0.29.0,<1.0
 
 # Explicit pins for dwell-passing transitive upgrades (audit 2026-11-27)
 pydantic>=2.14.3,<3.0
