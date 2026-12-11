@@ -6,7 +6,21 @@ system dependencies are documented. They do not reach external networks.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
+
+# Compiled-closure pins must be exact (==), but PEP 508 extras are legal and
+# are emitted by `uv pip compile` when a parent requires them (e.g. pytest-cov
+# pulls coverage[toml]). Rejecting extras here breaks unrelated dependabot PRs.
+_DEV_PIN_PATTERN = re.compile(
+    r"^[A-Za-z0-9][A-Za-z0-9._-]*(?:\[[A-Za-z0-9._,-]+\])?==[^\s;]+(?:\s*;.*)?$"
+)
+
+
+def test_dev_pin_pattern_accepts_pep508_extras() -> None:
+    assert _DEV_PIN_PATTERN.match("coverage[toml]==7.17.3"), (
+        "exact pins with PEP 508 extras must be accepted in the compiled closure"
+    )
 
 
 def test_minimum_dependency_pins_present() -> None:
@@ -102,8 +116,7 @@ def test_dev_manifest_is_compiled_closure() -> None:
         if line.strip() and not line.lstrip().startswith("#")
     ]
     assert requirement_lines, "requirements-dev.txt must contain pins"
-    pin_pattern = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*==[^\s;]+(?:\s*;.*)?$")
-    unpinned = [line for line in requirement_lines if not pin_pattern.match(line)]
+    unpinned = [line for line in requirement_lines if not _DEV_PIN_PATTERN.match(line)]
     assert not unpinned, (
         f"requirements-dev.txt must pin every package exactly (==); "
         f"unpinned or ranged lines: {unpinned}"
