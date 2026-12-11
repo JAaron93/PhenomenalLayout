@@ -42,7 +42,9 @@ pathspec==1.1.1
     #   black
     #   mypy
 pip==26.3
-    # via pip-tools
+    # via
+    #   -c constraints/dwell-audit-dev.txt
+    #   pip-tools
 pip-tools==7.6.2
     # via -r requirements-dev.in
 platformdirs==4.14.5
@@ -90,14 +92,12 @@ python-slugify==9.1.3
     # via pytest-playwright
 pytokens==0.4.1
     # via black
-ruff==0.17.5
+ruff==0.17.6
     # via
     #   -c constraints/dwell-audit-dev.txt
     #   -r requirements-dev.in
 setuptools==84.2.1
-    # via
-    #   -c requirements.txt
-    #   pip-tools
+    # via pip-tools
 text-unidecode==1.3
     # via python-slugify
 typing-extensions==4.16.0
