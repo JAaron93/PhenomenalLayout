@@ -28,7 +28,7 @@ google-api-python-client>=2.202.0,<3.0
 PyJWT[crypto]>=2.11,<3.0
 
 # HTTP Client
-httpx>=0.28,<1.0
+httpx>=0.29.0,<1.0
 
 # Explicit pins for dwell-passing transitive upgrades (audit 2026-11-27)
 pydantic>=2.14.3,<3.0
