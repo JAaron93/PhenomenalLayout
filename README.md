@@ -329,6 +329,9 @@ For detailed development guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 - `utils/tsv_utils.py` - RFC 4180 compliant TSV quoting, formatting, and bytes serialization
 - `utils/pdf_stream.py` - Polymorphic streaming context manager for PDF inputs with deterministic descriptor cleanup
 - `utils/file_handler.py` - File handling, validation, and crash-safe atomic write routines (`atomic_write_json`, `atomic_write_text`, `atomic_write_bytes`)
+- `utils/time_utils.py` - Canonical UTC timestamp helper (`utc_now_iso`) for consistent ISO-8601 persisted timestamps
+
+See [REUSABLE_HELPER_FUNCTIONS.md](docs/REUSABLE_HELPER_FUNCTIONS.md) for canonical helper usage patterns and complexity guarantees.
 
 ### Testing & Examples
 

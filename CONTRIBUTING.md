@@ -91,7 +91,7 @@ pytest-asyncio requires the asyncio mode to be declared in pytest configuration.
 > Under [ADR 0001](docs/adr/0001-migrate-to-google-cloud-document-translation.md), full-length PDF document translation and pixel-perfect layout preservation are handled natively by **Google Cloud Document Translation Advanced (v3)**. Custom canvas painting, ReportLab box placement, and dynamic programming text scaling are deprecated.
 
 When contributing to PhenomenalLayout, focus on:
-- **Consolidated Helper Utilities**: When interacting with Google Cloud Storage, Cloud Translation APIs, RFC 4180 TSV data, or persistent file writes, always utilize the canonical utilities in `utils/gcp_helpers.py`, `utils/tsv_utils.py`, `utils/pdf_stream.py`, and `utils/file_handler.py`. Refer to [REUSABLE_HELPER_FUNCTIONS.md](docs/REUSABLE_HELPER_FUNCTIONS.md) for usage patterns and complexity guarantees.
+- **Consolidated Helper Utilities**: When interacting with Google Cloud Storage, Cloud Translation APIs, RFC 4180 TSV data, persistent file writes, or UTC timestamps, always utilize the canonical utilities in `utils/gcp_helpers.py`, `utils/tsv_utils.py`, `utils/pdf_stream.py`, `utils/file_handler.py`, and `utils/time_utils.py`. Refer to [REUSABLE_HELPER_FUNCTIONS.md](docs/REUSABLE_HELPER_FUNCTIONS.md) for usage patterns and complexity guarantees.
 - **Neologism Detection & Morphological Analysis**: Accurate German compound decomposition and philosophical term recognition.
 - **Dual-Tier Glossary Synchronization**: Ensuring RFC 4180 TSV compliance, zero-downtime Blue-Green replacement, and regional quota bounds in GCP `us-central1`.
 - **Scholarly Resilience**: Fraktur OCR assessment, job recovery, and side-by-side verification.

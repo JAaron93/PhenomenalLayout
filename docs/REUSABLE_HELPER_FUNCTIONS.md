@@ -190,3 +190,28 @@ Each service retains `_open_source` as a deprecated delegating shim to preserve 
      - `text.count("ch")`
      - `text.count("ﬆ")`
 * **Complexity**: Reduced per-page ligature extraction from $O(\text{patterns} \times \text{matches})$ heap allocations to $O(1)$ allocations and $O(\text{text\_length})$ runtime.
+
+---
+
+## 8. UTC Timestamp Utility (`utils/time_utils.py`)
+
+### 8.1 `utc_now_iso`
+* **Location**: [`utils/time_utils.py`](../utils/time_utils.py)
+* **Signature**: `utc_now_iso() -> str`
+* **Purpose**: Single source of truth for the `datetime.now(UTC).isoformat()` idiom, returning an ISO-8601 string with an explicit UTC offset (e.g. `"2026-12-11T04:01:29+00:00"`). As a zero-argument callable it replaces `field(default_factory=lambda: datetime.now(UTC).isoformat())` wrappers directly.
+* **Guarantees**: Timezone-aware output for all newly persisted rows (AGENTS.md §6.11). Legacy naive rows still require `_ensure_utc_aware` normalization before arithmetic.
+* **Complexity**: Time: $O(1)$, Space: $O(1)$.
+* **Use Cases**: `models/user_choice_models.py` (all dataclass `created_at` / `updated_at` / `detected_at` defaults and usage stamps), `database/choice_database.py` (row inserts and export metadata), `api/routes.py` (response timestamps), `services/neologism_detector.py` (analysis/detection stamps), `services/philosophy_enhanced_document_processor.py`, `services/user_choice_manager.py`, and `utils/memory_monitor.py`.
+* **Canonical Usage**:
+  ```python
+  from dataclasses import dataclass, field
+
+  from utils.time_utils import utc_now_iso
+
+  @dataclass
+  class Record:
+      created_at: str = field(default_factory=utc_now_iso)
+
+  stamp = utc_now_iso()
+  ```
+

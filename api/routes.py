@@ -76,6 +76,7 @@ from utils.document_errors import (
 )
 from utils.language_utils import extract_text_sample_for_language_detection
 from utils.path_safety import resolve_managed_path
+from utils.time_utils import utc_now_iso
 
 logger: logging.Logger = logging.getLogger(__name__)
 
@@ -555,7 +556,7 @@ async def upload_file(file: UploadFile = File(...)) -> UploadResponse:
                 detail={
                     "error_code": DOC_INVALID_FORMAT,
                     "message": "Only PDF format supported",
-                    "timestamp": datetime.now(UTC).isoformat(),
+                    "timestamp": utc_now_iso(),
                     "context": {"path": Path(file_path).name},
                 },
             )
@@ -568,7 +569,7 @@ async def upload_file(file: UploadFile = File(...)) -> UploadResponse:
                 detail={
                     "error_code": DOC_ENCRYPTED_PDF,
                     "message": get_error_message(DOC_ENCRYPTED_PDF),
-                    "timestamp": datetime.now(UTC).isoformat(),
+                    "timestamp": utc_now_iso(),
                     "context": {"path": Path(file_path).name},
                 },
             )
@@ -684,7 +685,7 @@ async def upload_file(file: UploadFile = File(...)) -> UploadResponse:
             detail={
                 "error_code": DOC_INVALID_FORMAT,
                 "message": "Only PDF format supported",
-                "timestamp": datetime.now(UTC).isoformat(),
+                "timestamp": utc_now_iso(),
                 "context": {
                     "path": Path(file.filename).name if file.filename else "unknown"
                 },
@@ -700,7 +701,7 @@ async def upload_file(file: UploadFile = File(...)) -> UploadResponse:
             detail={
                 "error_code": DOC_SERVICE_UNAVAILABLE,
                 "message": get_error_message(DOC_SERVICE_UNAVAILABLE),
-                "timestamp": datetime.now(UTC).isoformat(),
+                "timestamp": utc_now_iso(),
                 "filename": (
                     Path(file.filename).name if file.filename is not None else None
                 ),

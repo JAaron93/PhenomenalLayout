@@ -21,6 +21,7 @@ from models.user_choice_models import (
     filter_choices_by_context,
     find_best_matching_choice,
 )
+from utils.time_utils import utc_now_iso
 
 logger = logging.getLogger(__name__)
 
@@ -314,7 +315,7 @@ class UserChoiceManager:
             if hasattr(choice, field):
                 setattr(choice, field, value)
 
-        choice.updated_at = datetime.now(UTC).isoformat()
+        choice.updated_at = utc_now_iso()
 
         # Mark as used if requested
         if mark_as_used:

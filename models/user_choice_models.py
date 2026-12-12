@@ -6,9 +6,10 @@ import hashlib
 import json
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
+
+from utils.time_utils import utc_now_iso
 
 
 class ChoiceType(Enum):
@@ -181,8 +182,8 @@ class UserChoice:
     user_notes: str = ""
 
     # Temporal information
-    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
-    updated_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
+    created_at: str = field(default_factory=utc_now_iso)
+    updated_at: str = field(default_factory=utc_now_iso)
     last_used_at: str | None = None
 
     # Usage tracking
@@ -206,7 +207,7 @@ class UserChoice:
     def update_usage_stats(self, success: bool = True) -> None:
         """Update usage statistics."""
         self.usage_count += 1
-        self.last_used_at = datetime.now(UTC).isoformat()
+        self.last_used_at = utc_now_iso()
 
         # Update success rate using exponential moving average
         alpha = 0.1  # Learning rate
@@ -215,7 +216,7 @@ class UserChoice:
         else:
             self.success_rate = self.success_rate * (1 - alpha)
 
-        self.updated_at = datetime.now(UTC).isoformat()
+        self.updated_at = utc_now_iso()
 
     def is_applicable_to_context(self, target_context: TranslationContext) -> bool:
         """Check if choice is applicable to a given context."""
@@ -282,8 +283,8 @@ class ChoiceSession:
     target_language: str = ""
 
     # Temporal information
-    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
-    updated_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
+    created_at: str = field(default_factory=utc_now_iso)
+    updated_at: str = field(default_factory=utc_now_iso)
     completed_at: str | None = None
 
     # Session statistics
@@ -327,13 +328,13 @@ class ChoiceSession:
                 + choice.confidence_level
             ) / self.total_choices
 
-        self.updated_at = datetime.now(UTC).isoformat()
+        self.updated_at = utc_now_iso()
 
     def complete_session(self) -> None:
         """Mark session as completed."""
         self.status = SessionStatus.COMPLETED
-        self.completed_at = datetime.now(UTC).isoformat()
-        self.updated_at = datetime.now(UTC).isoformat()
+        self.completed_at = utc_now_iso()
+        self.updated_at = utc_now_iso()
 
     def calculate_consistency_score(self, choices: list[UserChoice]) -> float:
         """Calculate consistency score based on choices."""
@@ -426,7 +427,7 @@ class ChoiceConflict:
     resolution_notes: str = ""
 
     # Temporal information
-    detected_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
+    detected_at: str = field(default_factory=utc_now_iso)
     resolved_at: str | None = None
 
     # Metadata
@@ -480,7 +481,7 @@ class ChoiceConflict:
             self.resolved_choice_id = None
             self.resolution_notes = "Both choices kept for context-specific application"
 
-        self.resolved_at = datetime.now(UTC).isoformat()
+        self.resolved_at = utc_now_iso()
         self.auto_resolved = True
 
         return self.resolved_choice_id
@@ -543,8 +544,8 @@ class TranslationPreference:
     include_statistics: bool = True
 
     # Temporal information
-    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
-    updated_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
+    created_at: str = field(default_factory=utc_now_iso)
+    updated_at: str = field(default_factory=utc_now_iso)
 
     def update_language_preference(
         self, source_lang: str, target_lang: str, preferences: dict[str, Any]
@@ -552,14 +553,14 @@ class TranslationPreference:
         """Update preferences for a specific language pair."""
         key = f"{source_lang}-{target_lang}"
         self.language_pair_preferences[key] = preferences
-        self.updated_at = datetime.now(UTC).isoformat()
+        self.updated_at = utc_now_iso()
 
     def update_domain_preference(
         self, domain: str, preferences: dict[str, Any]
     ) -> None:
         """Update preferences for a specific domain."""
         self.domain_preferences[domain] = preferences
-        self.updated_at = datetime.now(UTC).isoformat()
+        self.updated_at = utc_now_iso()
 
     def get_language_preference(
         self, source_lang: str, target_lang: str
@@ -602,13 +603,13 @@ class TranslationPreference:
 
 def create_choice_id(neologism_term: str, context_hash: str) -> str:
     """Create a unique choice ID."""
-    data = f"{neologism_term}:{context_hash}:{datetime.now(UTC).isoformat()}"
+    data = f"{neologism_term}:{context_hash}:{utc_now_iso()}"
     return hashlib.sha256(data.encode()).hexdigest()[:16]
 
 
 def create_session_id() -> str:
     """Create a unique session ID."""
-    data = f"session:{datetime.now(UTC).isoformat()}"
+    data = f"session:{utc_now_iso()}"
     return hashlib.sha256(data.encode()).hexdigest()[:16]
 
 
