@@ -8,7 +8,6 @@ import re
 import threading
 import time
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +35,7 @@ from services.confidence_scorer import ConfidenceScorer
 from services.morphological_analyzer import MorphologicalAnalyzer
 from services.philosophical_context_analyzer import PhilosophicalContextAnalyzer
 from utils.language_utils import is_german_compound_word
+from utils.time_utils import utc_now_iso
 
 logger = logging.getLogger(__name__)
 
@@ -333,7 +333,7 @@ class NeologismDetector:
         # Initialize analysis
         analysis = NeologismAnalysis(
             text_id=text_id,
-            analysis_timestamp=datetime.now(UTC).isoformat(),
+            analysis_timestamp=utc_now_iso(),
             total_tokens=len(text.split()),
             analyzed_chunks=0,
         )
@@ -459,7 +459,7 @@ class NeologismDetector:
                     morphological_analysis=morphological_analysis,
                     philosophical_context=philosophical_context,
                     confidence_factors=confidence_factors,
-                    detection_timestamp=datetime.now(UTC).isoformat(),
+                    detection_timestamp=utc_now_iso(),
                 )
 
                 neologisms.append(neologism)
@@ -843,7 +843,7 @@ class NeologismDetector:
                     "neologism_type": neologism_type.value if neologism_type else None,
                 },
                 "debug_metadata": {
-                    "analysis_timestamp": datetime.now(UTC).isoformat(),
+                    "analysis_timestamp": utc_now_iso(),
                     "detector_config": {
                         "philosophical_threshold": self.philosophical_threshold,
                         "spacy_model": self.spacy_model if self.nlp else None,

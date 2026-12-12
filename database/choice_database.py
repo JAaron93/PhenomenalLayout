@@ -20,6 +20,7 @@ from models.user_choice_models import (
     TranslationContext,
     UserChoice,
 )
+from utils.time_utils import utc_now_iso
 
 logger = logging.getLogger(__name__)
 
@@ -313,7 +314,7 @@ class ChoiceDatabase:
             INSERT OR REPLACE INTO database_metadata (key, value, updated_at)
             VALUES ('schema_version', '1.0', ?)
         """,
-            (datetime.now(UTC).isoformat(),),
+            (utc_now_iso(),),
         )
 
     def _create_indexes(self, conn: sqlite3.Connection) -> None:
@@ -573,8 +574,8 @@ class ChoiceDatabase:
                     (
                         new_count,
                         new_rate,
-                        datetime.now(UTC).isoformat(),
-                        datetime.now(UTC).isoformat(),
+                        utc_now_iso(),
+                        utc_now_iso(),
                         choice_id,
                     ),
                 )
@@ -719,7 +720,7 @@ class ChoiceDatabase:
         """Mark a session as completed."""
         try:
             with self._get_connection() as conn:
-                now = datetime.now(UTC).isoformat()
+                now = utc_now_iso()
                 cursor = conn.execute(
                     """
                     UPDATE choice_sessions
@@ -847,7 +848,7 @@ class ChoiceDatabase:
         """Resolve a conflict."""
         try:
             with self._get_connection() as conn:
-                now = datetime.now(UTC).isoformat()
+                now = utc_now_iso()
                 cursor = conn.execute(
                     """
                     UPDATE choice_conflicts
@@ -993,7 +994,7 @@ class ChoiceDatabase:
                     SET status = 'expired', updated_at = ?
                     WHERE status = 'active' AND created_at < ?
                 """,
-                    (datetime.now(UTC).isoformat(), expiry_iso),
+                    (utc_now_iso(), expiry_iso),
                 )
 
                 expired_count = cursor.rowcount
@@ -1073,7 +1074,7 @@ class ChoiceDatabase:
                     ]
 
             export_data = {
-                "export_timestamp": datetime.now(UTC).isoformat(),
+                "export_timestamp": utc_now_iso(),
                 "session_id": session_id,
                 "total_choices": len(choices),
                 "choices": [choice.to_dict() for choice in choices],
@@ -1260,8 +1261,8 @@ class ChoiceDatabase:
             choice_scope=choice_scope,
             confidence_level=confidence_level,
             user_notes=choice_data.get("user_notes", ""),
-            created_at=choice_data.get("created_at", datetime.now(UTC).isoformat()),
-            updated_at=choice_data.get("updated_at", datetime.now(UTC).isoformat()),
+            created_at=choice_data.get("created_at", utc_now_iso()),
+            updated_at=choice_data.get("updated_at", utc_now_iso()),
             last_used_at=choice_data.get("last_used_at"),
             usage_count=usage_count,
             success_rate=success_rate,

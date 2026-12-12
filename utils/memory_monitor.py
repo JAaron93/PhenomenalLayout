@@ -8,10 +8,11 @@ import os
 import threading
 import time
 from collections.abc import Callable
-from datetime import UTC, datetime
 from typing import Any
 
 import psutil
+
+from utils.time_utils import utc_now_iso
 
 logger = logging.getLogger(__name__)
 
@@ -382,7 +383,7 @@ def force_garbage_collection() -> dict[str, Any]:
         "after_counts": after_stats["counts"],
         "before_stats": before_stats["stats"],
         "after_stats": after_stats["stats"],
-        "timestamp": datetime.now(UTC).isoformat(),
+        "timestamp": utc_now_iso(),
     }
 
 

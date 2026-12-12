@@ -8,7 +8,6 @@ import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +18,7 @@ from core.dynamic_choice_engine import (
     create_session_for_document,
 )
 from models.neologism_models import NeologismAnalysis
+from utils.time_utils import utc_now_iso
 
 from .enhanced_document_processor import EnhancedDocumentProcessor
 from .neologism_detector import NeologismDetector
@@ -579,7 +579,7 @@ class PhilosophyEnhancedDocumentProcessor:
             ],
             "total_neologisms_detected": neologism_results["total_neologisms"],
             "total_choices_applied": choice_results["total_choices_applied"],
-            "processing_timestamp": datetime.now(UTC).isoformat(),
+            "processing_timestamp": utc_now_iso(),
         }
 
         progress.reconstruction_progress = 100
