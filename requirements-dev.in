@@ -20,11 +20,11 @@ pytest-cov==7.1.0
 
 # Linters & type-checkers (dev-only)
 mypy==2.4.1
-ruff==0.17.6
+ruff==0.17.7
 black==26.10.1
 
 # Optional: richer output and sharding (dev-only)
-pytest-xdist==3.8.0
+pytest-xdist==3.9.0
 pytest-rerunfailures==16.7
 pytest-playwright==0.10.0
 
