@@ -29,7 +29,7 @@ catalogue==2.0.10
     #   spacy
     #   srsly
     #   thinc
-cbor2==6.2.1
+cbor2==6.3.0
     # via
     #   -r requirements.in
     #   modal
