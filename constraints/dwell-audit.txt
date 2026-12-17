@@ -8,7 +8,7 @@ google-api-python-client==2.202.0
 pydantic==2.14.4
 pydantic-core==2.50.5
 google-api-core[grpc]==2.44.0
-google-auth==2.62.2
+google-auth==2.63.5
 anyio==4.16.0
 annotated-doc==0.0.6
 cbor2==6.2.1
