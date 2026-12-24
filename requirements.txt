@@ -80,7 +80,7 @@ google-api-core[grpc]==2.44.0
     #   google-cloud-translate
 google-api-python-client==2.202.0
     # via -r requirements.in
-google-auth==2.62.2
+google-auth==2.63.5
     # via
     #   -r requirements.in
     #   google-api-core
