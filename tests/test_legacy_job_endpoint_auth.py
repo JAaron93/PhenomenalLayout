@@ -9,6 +9,7 @@ authentication and resource-ownership contract as ``/book/status`` and
 from __future__ import annotations
 
 import uuid
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -19,7 +20,7 @@ from tests.conftest import build_test_pdf
 
 
 @pytest.fixture
-def seeded_job(tmp_path: Path):
+def seeded_job(tmp_path: Path) -> Iterator[tuple[str, Path]]:
     """Seed one completed legacy job owned by ``bob`` and clean it up after."""
     import api.routes as routes_module
 
