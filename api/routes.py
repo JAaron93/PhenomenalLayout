@@ -786,21 +786,30 @@ async def translate_document(
 
 
 @api_router.get("/status/{job_id}")
-async def get_job_status(job_id: str) -> JobStatusResponse:
-    """Get enhanced job status."""
-    if job_id not in translation_jobs:
-        raise HTTPException(status_code=404, detail="Job not found")
-
-    return translation_jobs[job_id]
-
-
-@api_router.get("/download/{job_id}")
-async def download_result(job_id: str) -> FileResponse:
-    """Download translated file with enhanced metadata."""
+async def get_job_status(
+    job_id: str,
+    current_user: dict[str, Any] = Depends(get_current_user_dependency),
+) -> JobStatusResponse:
+    """Get enhanced job status for the authenticated job owner or admin."""
     if job_id not in translation_jobs:
         raise HTTPException(status_code=404, detail="Job not found")
 
     job: dict[str, Any] = translation_jobs[job_id]
+    _verify_resource_ownership(job["user_id"], current_user)
+    return job
+
+
+@api_router.get("/download/{job_id}")
+async def download_result(
+    job_id: str,
+    current_user: dict[str, Any] = Depends(get_current_user_dependency),
+) -> FileResponse:
+    """Download translated file with enhanced metadata (owner/admin only)."""
+    if job_id not in translation_jobs:
+        raise HTTPException(status_code=404, detail="Job not found")
+
+    job: dict[str, Any] = translation_jobs[job_id]
+    _verify_resource_ownership(job["user_id"], current_user)
     if (job["status"] != "completed") or (not job["output_file"]):
         raise HTTPException(
             status_code=400,
